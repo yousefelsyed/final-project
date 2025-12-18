@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}questions easy{% endblock %}
+
+{% block body %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/questions.css') }}">
+
+<form id="quizForm">
+  {% for q in questions %}
+    <p>{{ q[1] }}</p>
+
+    {% set options = [q[2], q[3], q[4], q[5]] %}
+    {% for opt in options %}
+      <label class="option">
+        <input type="radio" name="answer_{{ q[0] }}" value="{{ opt }}">
+        {{ opt }}
+      </label><br>
+    {% endfor %}
+
+    <br>
+  {% endfor %}
+    <button type="submit">Submit</button>
+</form>
+
+<script id="questions-data" type="application/json">
+  {{ questions|tojson }}
+</script>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+
+{% endblock%}

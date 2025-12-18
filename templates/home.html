@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock%}
+
+{% block body %}
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+ <h1>QUIZ IN CS50🧠</h1>     
+ <a href="/level"><button>play</button></a>
+ 
+{% endblock %} 

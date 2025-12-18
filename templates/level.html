@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}level{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/level.css') }}">
+<div class="buttons-container">
+    <a href="/questions_easy"><button>Easy</button></a>
+    <a href="/questions_medium"><button>Medium</button></a>
+    <a href="/questions_hard"><button>Hard</button></a>
+</div>
+{% endblock %} 
